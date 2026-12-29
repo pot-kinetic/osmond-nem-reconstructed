@@ -34,7 +34,7 @@ The rule is less accurate with small storage. "Other", % of demand, 209 weeks, w
 
 ## Limitations
 - The five-region cases need the optimiser. Their results are stored in the All cases sheet and do not recalculate.
-- The workbook has about 1.3 million formulas. A full recalculation in LibreOffice took about a minute and gave no errors. It has not been tested in Microsoft Excel.
+- The workbook has about 1.3 million formulas. In LibreOffice the file opened in about 13 seconds, a change of setting took about 4 seconds, and there were no errors. It has not been tested in Microsoft Excel.
 - The limitations in the main README also apply.
 
 ## Rebuild it
