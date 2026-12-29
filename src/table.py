@@ -26,6 +26,8 @@ for nm in ["base_weeks", "base_weeks_half"] + sorted(p.name for p in RESULTS.glo
             curt=100 * a.spill.sum() / a.vre.sum(),
             hyd=a.hydro.sum() / 209 * 52.14 / 1e3,
             all278=100 * t.other.sum() / t.dem.sum(),
+            later=(lambda b: 100 * b.other.sum() / b.dem.sum())(t[t.week > 209]),
+            last52=(lambda b: 100 * b.other.sum() / b.dem.sum())(t[t.week > 226]),
             **({q: 100 * a["o_" + q].sum() / a["d_" + q].sum() for q in R} if "o_nsw" in t else {}),
             **({"pk_" + q: t["p_" + q].max() / 1e3 for q in R} if "p_nsw" in t else {})
         )

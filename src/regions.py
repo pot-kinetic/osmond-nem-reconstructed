@@ -7,18 +7,34 @@ from multiprocessing import Pool
 
 model.LAM = 500.0
 N, Q, V, S, T = range(5)
-TODAY = [
-    (N, Q, 1000.0, 1600.0),
-    (V, N, 1000.0, 400.0),
-    (S, V, 850.0, 870.0),
-    (N, S, 650.0, 650.0),
-    (T, V, 594.0, 478.0),
-]
+
+
+def links(pec):
+    """Transfer limits in MW as (from, to, forward, reverse). pec: Project EnergyConnect limit, NSW-SA."""
+    return [
+        (N, Q, 1000.0, 1600.0),  # QNI and Terranora
+        (V, N, 1000.0, 400.0),
+        (S, V, 850.0, 870.0),  # Heywood and Murraylink
+        (N, S, pec, pec),
+        (T, V, 594.0, 478.0),  # Basslink
+    ]
+
+
 LINKS = dict(
-    unlimited=[(a, b, 1e5, 1e5) for a, b, _, _ in TODAY],
-    today=TODAY,
-    planned=TODAY + [(V, N, 1890.0, 1670.0), (T, V, 750.0, 750.0)],
+    unlimited=[(a, b, 1e5, 1e5) for a, b, _, _ in links(0.0)],
     none=[],
+    pec150=links(150.0),  # EnergyConnect limit in October 2026
+    today=links(350.0),  # highest EnergyConnect flow each way, November and December 2026
+    pec650=links(650.0),  # EnergyConnect fully commissioned
+    planned=links(650.0) + [(V, N, 1890.0, 1670.0), (T, V, 750.0, 750.0)],  # plus VNI West and Marinus Stage 1
+    # highest 5-minute flows on each link, 1 October to 28 December 2026 (upper bound on today's network)
+    highflow=[
+        (N, Q, 982.0, 1538.0),
+        (V, N, 1757.0, 1531.0),
+        (S, V, 836.0, 818.0),
+        (N, S, 350.0, 350.0),
+        (T, V, 597.0, 478.0),
+    ],
 )
 HSH = np.array([2.46645557, 0.88652139, 3.11063358, 0, 8.53638945])
 HSH /= HSH.sum()  # natural-inflow energy by state, 2026 ISP outlook 2026-27 (pumped output excluded)
@@ -101,12 +117,9 @@ def run5(link, build="uniform", water=True):
 
 if __name__ == "__main__":
     print(dict(zip(R, HSH.round(3))), dict(zip(R, HMAX.round())))
-    J = [
+    J = [(k, b, True) for k in ("today", "pec150", "pec650", "planned", "highflow") for b in ("uniform", "state")]
+    J += [
         ("unlimited", "uniform", True),
-        ("today", "uniform", True),
-        ("today", "state", True),
-        ("planned", "uniform", True),
-        ("planned", "state", True),
         ("none", "uniform", True),
         ("today", "uniform", False),
         ("today", "state", False),
