@@ -103,6 +103,9 @@ Except for EnergyConnect's present limit, these are typical values from AEMO's 2
 
 The highest flows were 982 / 1,538 MW (NSW-QLD), 1,757 / 1,531 (VIC-NSW), 836 / 818 (SA-VIC), 350 / 350 (NSW-SA) and 597 / 478 (TAS-VIC). They did not all occur together, so this case is generous to transfer.
 
+## 5-minute version
+The simulation was repeated at 5-minute intervals for all 278 weeks and seven link cases. The share of demand met by "other" changes by 0.02 percentage points or less, and its peak is 0.3 to 0.6 GW higher. AEMO's rooftop solar estimate is half-hourly, so it was interpolated. Forecast error, reserves and frequency control are not modelled, so this does not test system security. Code, input and results are in [`five_minute/`](five_minute/README.md).
+
 ## Limitations
 - Link limits are typical fixed values; actual limits vary by hour. Limits inside states, losses on links, outages, demand growth and cost are not modelled.
 - Peak "other" depends on the storage carry-over rule and is the least reliable output.
@@ -121,10 +124,11 @@ The highest flows were 982 / 1,538 MW (NSW-QLD), 1,757 / 1,531 (VIC-NSW), 836 / 
 | `src/validate.py`, `src/plot_validation.py` | Comparison with Osmond's weekly results |
 | `src/download.py`, `src/prep.py` | Rebuild the input data |
 | `data/osmond_weekly_results.csv`, `data/osmond_four_week_results.csv` | Osmond's published renewable shares, with sources |
+| `five_minute/` | 5-minute version, with its own README |
 | `results/summary.csv` | All cases; `base_weeks.csv` and `r_*.csv` give each week |
 
 ## Licence
-Code: MIT, see `LICENSE`. The NEM data in `data/nem30.parquet` is covered by the credit below, not by the MIT licence.
+Code: MIT, see `LICENSE`. The NEM data in `data/nem30.parquet` and `five_minute/data/nem5.parquet` is covered by the credit below, not by the MIT licence.
 
 ## Data credit
 Source data: Australian Energy Market Operator (AEMO), NEMWEB. © AEMO, used under AEMO's copyright permission. Data files: [NEM 2050 explorer](https://nemdata.gencost2050.au/developers), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes made: averaged to half-hours, short gaps interpolated, and demand recalculated as described above. Not reviewed or endorsed by AEMO. Keep this credit with any copy of the data.
