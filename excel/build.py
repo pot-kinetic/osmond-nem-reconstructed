@@ -611,7 +611,7 @@ NT = [
     ),
     (
         "Recalculation",
-        "About 1.3 million formulas. Recalculation after a change took about a minute in LibreOffice; it has not been timed in Excel. To make several changes, set Formulas > Calculation Options > Manual, then press F9.",
+        "About 1.3 million formulas. Recalculation after a change took about 4 seconds in LibreOffice; it has not been timed in Excel. To make several changes, set Formulas > Calculation Options > Manual, then press F9.",
     ),
     ("Colours", "Yellow with blue text: settings to edit. Blue: data or stored results. Black: formulas."),
     (
