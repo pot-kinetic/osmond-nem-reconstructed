@@ -19,6 +19,8 @@ On Windows, use `.venv\Scripts\` in place of `.venv/bin/`. The run takes about 6
 
 The half-hourly input is included in `data/`, so no download is needed. To rebuild it from source, run `src/download.py`, then `src/prep.py`.
 
+An R version, one script with the same data, method and cases, is in [`r/`](r/README.md). Its four-year figures agree with the Python version to within 0.005 percentage points or TWh/yr.
+
 ## Method
 **Osmond's published inputs**
 - Wind, solar farm and rooftop solar output scaled to 60%, 20% and 25% of the previous year's demand, reset weekly.
@@ -120,6 +122,7 @@ The highest flows were 982 / 1,538 MW (NSW-QLD), 1,757 / 1,531 (VIC-NSW), 836 / 
 | `src/table.py`, `src/plot.py` | Summary table and chart |
 | `src/validate.py`, `src/plot_validation.py` | Comparison with Osmond's weekly results |
 | `src/download.py`, `src/prep.py` | Rebuild the input data |
+| `r/` | R version, with its own results |
 | `data/osmond_weekly_results.csv`, `data/osmond_four_week_results.csv` | Osmond's published renewable shares, with sources |
 | `results/summary.csv` | All cases; `base_weeks.csv` and `r_*.csv` give each week |
 
